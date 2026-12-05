@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>青森・函館・太平洋フェリー学割旅行 予算試算</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #1a73e8;
+      --accent-soft: #eef5ff;
+      --ok: #0d904f;
+      --warn: #d97706;
+      --over: #dc2626;
+      --c1: #1a73e8;
+      --c2: #0d904f;
+      --c3: #e37400;
+      --c4: #9334e6;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    header {
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .top-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 1.7rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-sub {
+      font-size: 0.85rem;
+      margin-top: 6px;
+      color: var(--muted);
+    }
+
+    .budget-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .budget-input-row input {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar-wrap {
+      width: 100%;
+      height: 12px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--ok);
+      transition: width 0.15s ease, background-color 0.15s ease;
+    }
+
+    .breakdown-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .cat-mini {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .cat-mini-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex: none;
+    }
+
+    .cat-mini-val {
+      font-size: 1.2rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      margin: 0 0 12px;
+    }
+
+    .category-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .category-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      background: #fafafa;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .category-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+    }
+
+    .category-subtotal {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .category-body {
+      padding: 14px 18px;
+    }
+
+    .category-body.collapsed {
+      display: none;
+    }
+
+    .field-row {
+      padding: 12px 0;
+      border-bottom: 1px dashed #e5e7eb;
+    }
+
+    .field-row:last-child {
+      border-bottom: none;
+      padding-bottom: 4px;
+    }
+
+    .field-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .field-label {
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .field-val {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .num-input {
+      width: 105px;
+      padding: 5px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    button {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    button:hover {
+      background: #f3f4f6;
+    }
+
+    footer {
+      margin-top: 24px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1 id="pageTitle">青森・函館・太平洋フェリー学割旅行 予算試算</h1>
+      <p>スライダーや金額入力で各区間の費用を調整すると、合計と予算残高がリアルタイムに更新されます。</p>
+    </header>
+
+    <div class="top-grid">
+      <div class="card">
+        <div class="stat-label" id="totalLabel">旅行総費用</div>
+        <div class="stat-value" id="totalCost">¥0</div>
+        <div class="stat-sub" id="ratioText">予算余裕率: 0%</div>
+        <div class="bar-wrap">
+          <div class="bar-fill" id="progressBar" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="stat-label" id="heroSubtitle">予算残高（お土産・予備費）</div>
+        <div class="stat-value" id="remainingBudget">¥0</div>
+        <div class="stat-sub" id="remainingNote">総予算から旅行総費用を引いた金額</div>
+      </div>
+
+      <div class="card">
+        <div class="stat-label" id="inputLabel">旅行の総予算上限を設定（円）</div>
+        <div class="budget-input-row">
+          <input type="number" id="incomeInput" step="1000" />
+        </div>
+        <div class="stat-sub">友達と相談するときの目標上限額を入力</div>
+      </div>
+    </div>
+
+    <div class="breakdown-list" id="categorySummary"></div>
+
+    <h2 class="section-title" id="slidersTitle">各区間の費用を調整</h2>
+    <div id="categoriesContainer"></div>
+
+    <div class="actions">
+      <button type="button" id="resetBtn">初期値にリセット</button>
+    </div>
+
+    <footer id="footerNote"></footer>
+  </div>
+
+  <script>
+    const INITIAL_DATA = {
+      income: 90000,
+      labels: {
+        currencySymbol: "¥",
+        title: "青森・函館・太平洋フェリー学割旅行 予算試算",
+        heroSubtitle: "予算残高（お土産・予備費）",
+        totalLabel: "旅行総費用",
+        ratioLabel: "予算余裕率",
+        inputLabel: "旅行の総予算上限を設定（円）",
+        slidersTitle: "各区間の費用を調整",
+        footerNote: "JR学割（乗車券2割引・特急券定価）およびフェリー学割（10%OFF・A期間）を適用した目安です。"
+      },
+      categories: [
+        {
+          key: "jr_rail",
+          label: "JR・鉄道（学割2割引適用）",
+          color: "#1a73e8",
+          open: true,
+          fields: [
+            { key: "shinkansen_out", label: "東京→八戸（はやぶさ学割）", value: 14980, min: 10000, max: 20000, step: 100 },
+            { key: "aomori_local", label: "八戸〜陸奥湊〜大鰐温泉〜青森", value: 4720, min: 3500, max: 8500, step: 100 },
+            { key: "hokuto", label: "函館→苫小牧（特急北斗学割）", value: 7430, min: 4480, max: 9000, step: 100 },
+            { key: "shinkansen_in", label: "仙台→東京（はやぶさ学割）", value: 10370, min: 9000, max: 13000, step: 100 }
+          ]
+        },
+        {
+          key: "ferry_bus",
+          label: "フェリー（学割10%OFF）・連絡バス",
+          color: "#0d904f",
+          open: true,
+          fields: [
+            { key: "tsugaru_ferry", label: "津軽海峡フェリー（青森→函館・学割）", value: 2850, min: 2850, max: 4500, step: 50 },
+            { key: "taiheiyo_ferry", label: "太平洋フェリー（苫小牧→仙台・B寝台学割）", value: 10710, min: 8550, max: 16000, step: 100 },
+            { key: "port_bus", label: "港連絡バス計3区間（青森・函館・苫小牧・仙台）", value: 1200, min: 800, max: 2000, step: 50 }
+          ]
+        },
+        {
+          key: "hotels",
+          label: "宿泊費（現地2泊）",
+          color: "#e37400",
+          open: true,
+          fields: [
+            { key: "apa_aomori", label: "青森1泊（アパホテル目安）", value: 7700, min: 5500, max: 15000, step: 500 },
+            { key: "kikuya_hakodate", label: "函館1泊（ホテルキクヤ目安）", value: 4500, min: 4000, max: 10000, step: 500 }
+          ]
+        },
+        {
+          key: "local_spend",
+          label: "食費・現地観光（目安）",
+          color: "#9334e6",
+          open: false,
+          fields: [
+            { key: "food_all", label: "朝市・函館グルメ・フェリー船内食", value: 12000, min: 5000, max: 25000, step: 1000 },
+            { key: "sightseeing", label: "大鰐温泉入浴・函館市電/ロープウェイ等", value: 4000, min: 1000, max: 10000, step: 500 }
+          ]
+        }
+      ]
+    };
+
+    let state = structuredClone(INITIAL_DATA);
+
+    const fmt = (num) =>
+      state.labels.currencySymbol + Math.round(num).toLocaleString("ja-JP");
+
+    function renderAll() {
+      document.title = state.labels.title;
+      document.getElementById("pageTitle").textContent = state.labels.title;
+      document.getElementById("totalLabel").textContent = state.labels.totalLabel;
+      document.getElementById("heroSubtitle").textContent = state.labels.heroSubtitle;
+      document.getElementById("inputLabel").textContent = state.labels.inputLabel;
+      document.getElementById("slidersTitle").textContent = state.labels.slidersTitle;
+      document.getElementById("footerNote").textContent = state.labels.footerNote;
+
+      const incomeInput = document.getElementById("incomeInput");
+      incomeInput.value = state.income;
+
+      const summaryEl = document.getElementById("categorySummary");
+      const containerEl = document.getElementById("categoriesContainer");
+      summaryEl.innerHTML = "";
+      containerEl.innerHTML = "";
+
+      let grandTotal = 0;
+
+      state.categories.forEach((cat, cIdx) => {
+        const catTotal = cat.fields.reduce((sum, f) => sum + Number(f.value || 0), 0);
+        grandTotal += catTotal;
+
+        const mini = document.createElement("div");
+        mini.className = "cat-mini";
+        mini.innerHTML = `
+          <div class="cat-mini-head">
+            <span class="dot" style="background:${cat.color}"></span>
+            <span>${cat.label}</span>
+          </div>
+          <div class="cat-mini-val" id="mini_${cat.key}">${fmt(catTotal)}</div>
+        `;
+        summaryEl.appendChild(mini);
+
+        const card = document.createElement("div");
+        card.className = "category-card";
+
+        const header = document.createElement("div");
+        header.className = "category-header";
+        header.innerHTML = `
+          <div class="category-title">
+            <span class="dot" style="background:${cat.color}"></span>
+            <span>${cat.label}</span>
+          </div>
+          <div class="category-subtotal" id="sub_${cat.key}">${fmt(catTotal)}</div>
+        `;
+
+        const body = document.createElement("div");
+        body.className = "category-body" + (cat.open ? "" : " collapsed");
+
+        header.addEventListener("click", () => {
+          cat.open = !cat.open;
+          body.classList.toggle("collapsed", !cat.open);
+        });
+
+        cat.fields.forEach((field, fIdx) => {
+          const row = document.createElement("div");
+          row.className = "field-row";
+          row.innerHTML = `
+            <div class="field-top">
+              <span class="field-label">${field.label}</span>
+              <span class="field-val" id="val_${field.key}">${fmt(field.value)}</span>
+            </div>
+            <div class="slider-wrap">
+              <input type="range" id="range_${field.key}" min="${field.min}" max="${field.max}" step="${field.step}" value="${field.value}" />
+              <input type="number" class="num-input" id="num_${field.key}" min="${field.min}" max="${field.max * 2}" step="${field.step}" value="${field.value}" />
+            </div>
+          `;
+
+          const rangeEl = row.querySelector(`#range_${field.key}`);
+          const numEl = row.querySelector(`#num_${field.key}`);
+
+          const onChange = (rawVal) => {
+            const parsed = Number(rawVal);
+            if (Number.isNaN(parsed)) return;
+            state.categories[cIdx].fields[fIdx].value = parsed;
+            rangeEl.value = parsed;
+            numEl.value = parsed;
+            document.getElementById(`val_${field.key}`).textContent = fmt(parsed);
+            updateTotals();
+          };
+
+          rangeEl.addEventListener("input", (e) => onChange(e.target.value));
+          numEl.addEventListener("input", (e) => onChange(e.target.value));
+
+          body.appendChild(row);
+        });
+
+        card.appendChild(header);
+        card.appendChild(body);
+        containerEl.appendChild(card);
+      });
+
+      updateTotals();
+    }
+
+    function updateTotals() {
+      let grandTotal = 0;
+
+      state.categories.forEach((cat) => {
+        const catTotal = cat.fields.reduce((sum, f) => sum + Number(f.value || 0), 0);
+        grandTotal += catTotal;
+        const miniEl = document.getElementById(`mini_${cat.key}`);
+        const subEl = document.getElementById(`sub_${cat.key}`);
+        if (miniEl) miniEl.textContent = fmt(catTotal);
+        if (subEl) subEl.textContent = fmt(catTotal);
+      });
+
+      const budget = Number(state.income || 0);
+      const remaining = budget - grandTotal;
+      const ratioPct = budget > 0 ? Math.round((remaining / budget) * 100) : 0;
+      const usedPct = budget > 0 ? Math.min(100, Math.max(0, (grandTotal / budget) * 100)) : 100;
+
+      document.getElementById("totalCost").textContent = fmt(grandTotal);
+
+      const remEl = document.getElementById("remainingBudget");
+      remEl.textContent = (remaining < 0 ? "-" : "") + state.labels.currencySymbol + Math.abs(Math.round(remaining)).toLocaleString("ja-JP");
+      remEl.style.color = remaining < 0 ? "var(--over)" : "var(--ok)";
+
+      document.getElementById("ratioText").textContent = `${state.labels.ratioLabel}: ${ratioPct}%`;
+
+      const barEl = document.getElementById("progressBar");
+      barEl.style.width = `${usedPct}%`;
+      if (remaining < 0) {
+        barEl.style.backgroundColor = "var(--over)";
+      } else if (ratioPct < 15) {
+        barEl.style.backgroundColor = "var(--warn)";
+      } else {
+        barEl.style.backgroundColor = "var(--ok)";
+      }
+    }
+
+    document.getElementById("incomeInput").addEventListener("input", (e) => {
+      state.income = Number(e.target.value || 0);
+      updateTotals();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      state = structuredClone(INITIAL_DATA);
+      renderAll();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
