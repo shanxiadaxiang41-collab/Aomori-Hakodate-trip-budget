@@ -16,10 +16,6 @@
       --ok: #0d904f;
       --warn: #d97706;
       --over: #dc2626;
-      --c1: #1a73e8;
-      --c2: #0d904f;
-      --c3: #e37400;
-      --c4: #9334e6;
     }
 
     * {
@@ -31,7 +27,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
       background: linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.55)), url("./札幌駅ー北斗.jpg") center / cover fixed;
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
       min-height: 100vh;
     }
 
@@ -166,7 +162,7 @@
 
     .section-title {
       font-size: 1.1rem;
-      margin: 0 0 12px;
+      margin: 24px 0 12px;
       color: #ffffff;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
     }
@@ -225,14 +221,51 @@
     .field-top {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      margin-bottom: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .field-label-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .field-label {
       font-size: 0.92rem;
-      font-weight: 500;
+      font-weight: 600;
+    }
+
+    .link-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: background-color 0.15s ease;
+    }
+
+    .link-chip:hover {
+      background: #dbeafe;
+    }
+
+    .link-chip.tel {
+      color: #0d904f;
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+    }
+
+    .link-chip.tel:hover {
+      background: #d1fae5;
     }
 
     .field-val {
@@ -261,6 +294,65 @@
       background: #ffffff;
       text-align: right;
       font-variant-numeric: tabular-nums;
+    }
+
+    .guide-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+      backdrop-filter: blur(6px);
+      font-size: 0.9rem;
+    }
+
+    .guide-card h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      color: #111827;
+    }
+
+    .store-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 10px 0 14px;
+    }
+
+    .store-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: #1f2937;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .store-btn:hover {
+      background: #374151;
+    }
+
+    .guide-steps {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    .guide-steps li {
+      margin-bottom: 6px;
+    }
+
+    .note-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #fef3c7;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 0.84rem;
     }
 
     .actions {
@@ -328,6 +420,25 @@
     <h2 class="section-title" id="slidersTitle">各区間の費用を調整</h2>
     <div id="categoriesContainer"></div>
 
+    <h2 class="section-title">えきねっと（特急券のみ購入・eチケット登録）手順メモ</h2>
+    <div class="guide-card">
+      <h3>1. アプリ入手・会員登録（無料）</h3>
+      <div class="store-links">
+        <a class="store-btn" href="https://apps.apple.com/jp/app/%E3%81%88%E3%81%8D%E3%81%AD%E3%81%A3%E3%81%A8%E3%82%A2%E3%83%97%E3%83%AA/id1566656097" target="_blank" rel="noopener noreferrer">App Store（iPhone）↗</a>
+        <a class="store-btn" href="https://play.google.com/store/apps/details?id=jp.co.jreast.ekinetapp" target="_blank" rel="noopener noreferrer">Google Play（Android）↗</a>
+        <a class="store-btn" href="https://www.eki-net.com/Personal/top/index" target="_blank" rel="noopener noreferrer">えきねっとWebトップ ↗</a>
+      </div>
+      <ol class="guide-steps">
+        <li>アプリまたはWebから<strong>「新規会員登録」</strong>（メールアドレス・パスワード・氏名・クレジットカード等を登録）。</li>
+        <li>トップ画面の<strong>「JRきっぷ申込」＞「特急券のみ」</strong>を選択して乗車日・区間・列車（はやぶさ／北斗）を検索し、座席を指定して購入。</li>
+        <li><strong>新幹線eチケット（特急券のみ）で乗る場合：</strong>購入完了画面またはマイページ「申込履歴」から、手持ちの<strong>モバイルSuica / PASMO等のICカード番号（JE・PBから始まる17桁）を紐づけ</strong>。</li>
+      </ol>
+      <div class="note-box">
+        <strong>学割乗車券と組み合わせるときの注意：</strong><br />
+        学割（2割引）の<strong>乗車券</strong>はWebで買えないため、事前に学校で「学割証」を発行し、みどりの窓口または指定席券売機（オペレーター対応）で紙の乗車券を購入します。なお、<strong>紙の学割乗車券を使う場合は「新幹線eチケット」ではなく紙の特急券として駅で発券</strong>して2枚重ねて改札を通します（特急券のみ申込なら、駅の指定席券売機で紙の特急券として受け取り可能です）。
+      </div>
+    </div>
+
     <div class="actions">
       <button type="button" id="resetBtn">初期値にリセット</button>
     </div>
@@ -355,10 +466,44 @@
           color: "#1a73e8",
           open: true,
           fields: [
-            { key: "shinkansen_out", label: "東京→八戸（はやぶさ学割）", value: 14980, min: 10000, max: 20000, step: 100 },
-            { key: "aomori_local", label: "八戸〜陸奥湊〜大鰐温泉〜青森", value: 4720, min: 3500, max: 8500, step: 100 },
-            { key: "hokuto", label: "函館→苫小牧（特急北斗学割）", value: 7430, min: 4480, max: 9000, step: 100 },
-            { key: "shinkansen_in", label: "仙台→東京（はやぶさ学割）", value: 10370, min: 9000, max: 13000, step: 100 }
+            {
+              key: "shinkansen_out",
+              label: "東京→八戸（はやぶさ学割）",
+              value: 14980,
+              min: 10000,
+              max: 20000,
+              step: 100,
+              linkText: "えきねっと特急券購入 ↗",
+              url: "https://www.eki-net.com/Personal/Reserve/wb/RouteSearch/SearchCondition?src=ekinettop_f&reservationType=2"
+            },
+            {
+              key: "aomori_local",
+              label: "八戸〜陸奥湊〜大鰐温泉〜青森",
+              value: 4720,
+              min: 3500,
+              max: 8500,
+              step: 100
+            },
+            {
+              key: "hokuto",
+              label: "函館→苫小牧（特急北斗学割）",
+              value: 7430,
+              min: 4480,
+              max: 9000,
+              step: 100,
+              linkText: "えきねっと特急券購入 ↗",
+              url: "https://www.eki-net.com/Personal/Reserve/wb/RouteSearch/SearchCondition?src=ekinettop_f&reservationType=2"
+            },
+            {
+              key: "shinkansen_in",
+              label: "仙台→東京（はやぶさ学割）",
+              value: 10370,
+              min: 9000,
+              max: 13000,
+              step: 100,
+              linkText: "えきねっと特急券購入 ↗",
+              url: "https://www.eki-net.com/Personal/Reserve/wb/RouteSearch/SearchCondition?src=ekinettop_f&reservationType=2"
+            }
           ]
         },
         {
@@ -367,9 +512,34 @@
           color: "#0d904f",
           open: true,
           fields: [
-            { key: "tsugaru_ferry", label: "津軽海峡フェリー（青森→函館・学割）", value: 2850, min: 2850, max: 4500, step: 50 },
-            { key: "taiheiyo_ferry", label: "太平洋フェリー（苫小牧→仙台・B寝台学割）", value: 10710, min: 8550, max: 16000, step: 100 },
-            { key: "port_bus", label: "港連絡バス計3区間（青森・函館・苫小牧・仙台）", value: 1200, min: 800, max: 2000, step: 50 }
+            {
+              key: "tsugaru_ferry",
+              label: "津軽海峡フェリー（青森→函館・学割）",
+              value: 2850,
+              min: 2850,
+              max: 4500,
+              step: 50,
+              linkText: "津軽海峡フェリー予約 ↗",
+              url: "https://www.tsugarukaikyo.com/r100rsvTop.aspx?_gl=1*3s6atp*_gcl_au*MTgyMzcwNDYzOS4xNzk2NDUwNTE5"
+            },
+            {
+              key: "taiheiyo_ferry",
+              label: "太平洋フェリー（苫小牧→仙台・B寝台学割）",
+              value: 10710,
+              min: 8550,
+              max: 16000,
+              step: 100,
+              linkText: "太平洋フェリー予約 ↗",
+              url: "https://www.taiheiyo-ferry.co.jp/"
+            },
+            {
+              key: "port_bus",
+              label: "港連絡バス計3区間（青森・函館・苫小牧・仙台）",
+              value: 1200,
+              min: 800,
+              max: 2000,
+              step: 50
+            }
           ]
         },
         {
@@ -378,171 +548,17 @@
           color: "#e37400",
           open: true,
           fields: [
-            { key: "apa_aomori", label: "青森1泊（アパホテル目安）", value: 7700, min: 5500, max: 15000, step: 500 },
-            { key: "kikuya_hakodate", label: "函館1泊（ホテルキクヤ目安）", value: 4500, min: 4000, max: 10000, step: 500 }
-          ]
-        },
-        {
-          key: "local_spend",
-          label: "食費・現地観光（目安）",
-          color: "#9334e6",
-          open: false,
-          fields: [
-            { key: "food_all", label: "朝市・函館グルメ・フェリー船内食", value: 12000, min: 5000, max: 25000, step: 1000 },
-            { key: "sightseeing", label: "大鰐温泉入浴・函館市電/ロープウェイ等", value: 4000, min: 1000, max: 10000, step: 500 }
-          ]
-        }
-      ]
-    };
-
-    let state = structuredClone(INITIAL_DATA);
-
-    const fmt = (num) =>
-      state.labels.currencySymbol + Math.round(num).toLocaleString("ja-JP");
-
-    function renderAll() {
-      document.title = state.labels.title;
-      document.getElementById("pageTitle").textContent = state.labels.title;
-      document.getElementById("totalLabel").textContent = state.labels.totalLabel;
-      document.getElementById("heroSubtitle").textContent = state.labels.heroSubtitle;
-      document.getElementById("inputLabel").textContent = state.labels.inputLabel;
-      document.getElementById("slidersTitle").textContent = state.labels.slidersTitle;
-      document.getElementById("footerNote").textContent = state.labels.footerNote;
-
-      const incomeInput = document.getElementById("incomeInput");
-      incomeInput.value = state.income;
-
-      const summaryEl = document.getElementById("categorySummary");
-      const containerEl = document.getElementById("categoriesContainer");
-      summaryEl.innerHTML = "";
-      containerEl.innerHTML = "";
-
-      let grandTotal = 0;
-
-      state.categories.forEach((cat, cIdx) => {
-        const catTotal = cat.fields.reduce((sum, f) => sum + Number(f.value || 0), 0);
-        grandTotal += catTotal;
-
-        const mini = document.createElement("div");
-        mini.className = "cat-mini";
-        mini.innerHTML = `
-          <div class="cat-mini-head">
-            <span class="dot" style="background:${cat.color}"></span>
-            <span>${cat.label}</span>
-          </div>
-          <div class="cat-mini-val" id="mini_${cat.key}">${fmt(catTotal)}</div>
-        `;
-        summaryEl.appendChild(mini);
-
-        const card = document.createElement("div");
-        card.className = "category-card";
-
-        const header = document.createElement("div");
-        header.className = "category-header";
-        header.innerHTML = `
-          <div class="category-title">
-            <span class="dot" style="background:${cat.color}"></span>
-            <span>${cat.label}</span>
-          </div>
-          <div class="category-subtotal" id="sub_${cat.key}">${fmt(catTotal)}</div>
-        `;
-
-        const body = document.createElement("div");
-        body.className = "category-body" + (cat.open ? "" : " collapsed");
-
-        header.addEventListener("click", () => {
-          cat.open = !cat.open;
-          body.classList.toggle("collapsed", !cat.open);
-        });
-
-        cat.fields.forEach((field, fIdx) => {
-          const row = document.createElement("div");
-          row.className = "field-row";
-          row.innerHTML = `
-            <div class="field-top">
-              <span class="field-label">${field.label}</span>
-              <span class="field-val" id="val_${field.key}">${fmt(field.value)}</span>
-            </div>
-            <div class="slider-wrap">
-              <input type="range" id="range_${field.key}" min="${field.min}" max="${field.max}" step="${field.step}" value="${field.value}" />
-              <input type="number" class="num-input" id="num_${field.key}" min="${field.min}" max="${field.max * 2}" step="${field.step}" value="${field.value}" />
-            </div>
-          `;
-
-          const rangeEl = row.querySelector(`#range_${field.key}`);
-          const numEl = row.querySelector(`#num_${field.key}`);
-
-          const onChange = (rawVal) => {
-            const parsed = Number(rawVal);
-            if (Number.isNaN(parsed)) return;
-            state.categories[cIdx].fields[fIdx].value = parsed;
-            rangeEl.value = parsed;
-            numEl.value = parsed;
-            document.getElementById(`val_${field.key}`).textContent = fmt(parsed);
-            updateTotals();
-          };
-
-          rangeEl.addEventListener("input", (e) => onChange(e.target.value));
-          numEl.addEventListener("input", (e) => onChange(e.target.value));
-
-          body.appendChild(row);
-        });
-
-        card.appendChild(header);
-        card.appendChild(body);
-        containerEl.appendChild(card);
-      });
-
-      updateTotals();
-    }
-
-    function updateTotals() {
-      let grandTotal = 0;
-
-      state.categories.forEach((cat) => {
-        const catTotal = cat.fields.reduce((sum, f) => sum + Number(f.value || 0), 0);
-        grandTotal += catTotal;
-        const miniEl = document.getElementById(`mini_${cat.key}`);
-        const subEl = document.getElementById(`sub_${cat.key}`);
-        if (miniEl) miniEl.textContent = fmt(catTotal);
-        if (subEl) subEl.textContent = fmt(catTotal);
-      });
-
-      const budget = Number(state.income || 0);
-      const remaining = budget - grandTotal;
-      const ratioPct = budget > 0 ? Math.round((remaining / budget) * 100) : 0;
-      const usedPct = budget > 0 ? Math.min(100, Math.max(0, (grandTotal / budget) * 100)) : 100;
-
-      document.getElementById("totalCost").textContent = fmt(grandTotal);
-
-      const remEl = document.getElementById("remainingBudget");
-      remEl.textContent = (remaining < 0 ? "-" : "") + state.labels.currencySymbol + Math.abs(Math.round(remaining)).toLocaleString("ja-JP");
-      remEl.style.color = remaining < 0 ? "var(--over)" : "var(--ok)";
-
-      document.getElementById("ratioText").textContent = `${state.labels.ratioLabel}: ${ratioPct}%`;
-
-      const barEl = document.getElementById("progressBar");
-      barEl.style.width = `${usedPct}%`;
-      if (remaining < 0) {
-        barEl.style.backgroundColor = "var(--over)";
-      } else if (ratioPct < 15) {
-        barEl.style.backgroundColor = "var(--warn)";
-      } else {
-        barEl.style.backgroundColor = "var(--ok)";
-      }
-    }
-
-    document.getElementById("incomeInput").addEventListener("input", (e) => {
-      state.income = Number(e.target.value || 0);
-      updateTotals();
-    });
-
-    document.getElementById("resetBtn").addEventListener("click", () => {
-      state = structuredClone(INITIAL_DATA);
-      renderAll();
-    });
-
-    renderAll();
-  </script>
-</body>
-</html>
+            {
+              key: "apa_aomori",
+              label: "青森1泊（アパホテル目安）",
+              value: 7700,
+              min: 5500,
+              max: 15000,
+              step: 500,
+              linkText: "アパホテル公式予約 ↗",
+              url: "https://www.apahotel.com/hotel/hokkaido-tohoku/aomori/"
+            },
+            {
+              key: "kikuya_hakodate",
+              label: "函館1泊（ホテルキクヤ目安）",
+              value: 4500,
