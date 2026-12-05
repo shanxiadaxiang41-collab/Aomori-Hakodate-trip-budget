@@ -562,3 +562,195 @@
               key: "kikuya_hakodate",
               label: "函館1泊（ホテルキクヤ目安）",
               value: 4500,
+              min: 4000,
+              max: 10000,
+              step: 500,
+              linkText: "電話予約: 0138-26-1144",
+              url: "tel:0138261144",
+              isTel: true
+            }
+          ]
+        },
+        {
+          key: "local_spend",
+          label: "食費・現地観光（目安）",
+          color: "#9334e6",
+          open: false,
+          fields: [
+            {
+              key: "food_all",
+              label: "朝市・函館グルメ・フェリー船内食",
+              value: 12000,
+              min: 5000,
+              max: 25000,
+              step: 1000
+            },
+            {
+              key: "sightseeing",
+              label: "大鰐温泉入浴・函館市電/ロープウェイ等",
+              value: 4000,
+              min: 1000,
+              max: 10000,
+              step: 500
+            }
+          ]
+        }
+      ]
+    };
+
+    let state = structuredClone(INITIAL_DATA);
+
+    const fmt = (num) =>
+      state.labels.currencySymbol + Math.round(num).toLocaleString("ja-JP");
+
+    function renderAll() {
+      document.title = state.labels.title;
+      document.getElementById("pageTitle").textContent = state.labels.title;
+      document.getElementById("totalLabel").textContent = state.labels.totalLabel;
+      document.getElementById("heroSubtitle").textContent = state.labels.heroSubtitle;
+      document.getElementById("inputLabel").textContent = state.labels.inputLabel;
+      document.getElementById("slidersTitle").textContent = state.labels.slidersTitle;
+      document.getElementById("footerNote").textContent = state.labels.footerNote;
+
+      const incomeInput = document.getElementById("incomeInput");
+      incomeInput.value = state.income;
+
+      const summaryEl = document.getElementById("categorySummary");
+      const containerEl = document.getElementById("categoriesContainer");
+      summaryEl.innerHTML = "";
+      containerEl.innerHTML = "";
+
+      state.categories.forEach((cat, cIdx) => {
+        const catTotal = cat.fields.reduce((sum, f) => sum + Number(f.value || 0), 0);
+
+        const mini = document.createElement("div");
+        mini.className = "cat-mini";
+        mini.innerHTML = `
+          <div class="cat-mini-head">
+            <span class="dot" style="background:${cat.color}"></span>
+            <span>${cat.label}</span>
+          </div>
+          <div class="cat-mini-val" id="mini_${cat.key}">${fmt(catTotal)}</div>
+        `;
+        summaryEl.appendChild(mini);
+
+        const card = document.createElement("div");
+        card.className = "category-card";
+
+        const header = document.createElement("div");
+        header.className = "category-header";
+        header.innerHTML = `
+          <div class="category-title">
+            <span class="dot" style="background:${cat.color}"></span>
+            <span>${cat.label}</span>
+          </div>
+          <div class="category-subtotal" id="sub_${cat.key}">${fmt(catTotal)}</div>
+        `;
+
+        const body = document.createElement("div");
+        body.className = "category-body" + (cat.open ? "" : " collapsed");
+
+        header.addEventListener("click", () => {
+          cat.open = !cat.open;
+          body.classList.toggle("collapsed", !cat.open);
+        });
+
+        cat.fields.forEach((field, fIdx) => {
+          const row = document.createElement("div");
+          row.className = "field-row";
+
+          const linkHtml = field.url
+            ? `<a class="link-chip ${field.isTel ? "tel" : ""}" href="${field.url}" ${field.isTel ? "" : 'target="_blank" rel="noopener noreferrer"'}>${field.linkText || "予約サイト ↗"}</a>`
+            : "";
+
+          row.innerHTML = `
+            <div class="field-top">
+              <div class="field-label-group">
+                <span class="field-label">${field.label}</span>
+                ${linkHtml}
+              </div>
+              <span class="field-val" id="val_${field.key}">${fmt(field.value)}</span>
+            </div>
+            <div class="slider-wrap">
+              <input type="range" id="range_${field.key}" min="${field.min}" max="${field.max}" step="${field.step}" value="${field.value}" />
+              <input type="number" class="num-input" id="num_${field.key}" min="${field.min}" max="${field.max * 2}" step="${field.step}" value="${field.value}" />
+            </div>
+          `;
+
+          const rangeEl = row.querySelector(`#range_${field.key}`);
+          const numEl = row.querySelector(`#num_${field.key}`);
+
+          const onChange = (rawVal) => {
+            const parsed = Number(rawVal);
+            if (Number.isNaN(parsed)) return;
+            state.categories[cIdx].fields[fIdx].value = parsed;
+            rangeEl.value = parsed;
+            numEl.value = parsed;
+            document.getElementById(`val_${field.key}`).textContent = fmt(parsed);
+            updateTotals();
+          };
+
+          rangeEl.addEventListener("input", (e) => onChange(e.target.value));
+          numEl.addEventListener("input", (e) => onChange(e.target.value));
+
+          body.appendChild(row);
+        });
+
+        card.appendChild(header);
+        card.appendChild(body);
+        containerEl.appendChild(card);
+      });
+
+      updateTotals();
+    }
+
+    function updateTotals() {
+      let grandTotal = 0;
+
+      state.categories.forEach((cat) => {
+        const catTotal = cat.fields.reduce((sum, f) => sum + Number(f.value || 0), 0);
+        grandTotal += catTotal;
+        const miniEl = document.getElementById(`mini_${cat.key}`);
+        const subEl = document.getElementById(`sub_${cat.key}`);
+        if (miniEl) miniEl.textContent = fmt(catTotal);
+        if (subEl) subEl.textContent = fmt(catTotal);
+      });
+
+      const budget = Number(state.income || 0);
+      const remaining = budget - grandTotal;
+      const ratioPct = budget > 0 ? Math.round((remaining / budget) * 100) : 0;
+      const usedPct = budget > 0 ? Math.min(100, Math.max(0, (grandTotal / budget) * 100)) : 100;
+
+      document.getElementById("totalCost").textContent = fmt(grandTotal);
+
+      const remEl = document.getElementById("remainingBudget");
+      remEl.textContent = (remaining < 0 ? "-" : "") + state.labels.currencySymbol + Math.abs(Math.round(remaining)).toLocaleString("ja-JP");
+      remEl.style.color = remaining < 0 ? "var(--over)" : "var(--ok)";
+
+      document.getElementById("ratioText").textContent = `${state.labels.ratioLabel}: ${ratioPct}%`;
+
+      const barEl = document.getElementById("progressBar");
+      barEl.style.width = `${usedPct}%`;
+      if (remaining < 0) {
+        barEl.style.backgroundColor = "var(--over)";
+      } else if (ratioPct < 15) {
+        barEl.style.backgroundColor = "var(--warn)";
+      } else {
+        barEl.style.backgroundColor = "var(--ok)";
+      }
+    }
+
+    document.getElementById("incomeInput").addEventListener("input", (e) => {
+      state.income = Number(e.target.value || 0);
+      updateTotals();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      state = structuredClone(INITIAL_DATA);
+      renderAll();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
